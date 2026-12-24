@@ -52,3 +52,7 @@ try ziglet.render(gpa, &font, "Hello", .{ .width = 80 }, writer);
 
 The fonts in `src/fonts` are from the FIGlet distribution. Credits and terms are
 in the header of each file.
+
+## License
+
+[MIT](LICENSE), except for the fonts in `src/fonts`, which keep their own terms.
