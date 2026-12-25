@@ -12,6 +12,8 @@ $ ziglet "Hello Zig!"
                                |___/   
 ```
 
+Documentation: <https://dbrrt.github.io/ziglet/>
+
 ## Usage
 
 Needs Zig 0.16.
@@ -40,6 +42,11 @@ var font: ziglet.Font = try .parse(gpa, ziglet.builtinFont("standard").?);
 defer font.deinit(gpa);
 try ziglet.render(gpa, &font, "Hello", .{ .width = 80 }, writer);
 ```
+
+## Documentation site
+
+The pages are in `docs/`, built with [OpenMint](https://github.com/dbrrt/openmint).
+Preview them with `omint dev docs`. Pushing to `main` publishes them.
 
 ## Differences from C FIGlet
 

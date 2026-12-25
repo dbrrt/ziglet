@@ -1,0 +1,97 @@
+---
+title: ziglet
+sidebarTitle: Introduction
+description: Turn text into ASCII art, from the terminal or from Zig.
+icon: house
+mode: wide
+---
+
+<h1 className="hero-title">ziglet</h1>
+
+<pre className="hero-banner" aria-hidden="true">        _       __     __
+ ____  (_)___ _/ /__  / /_
+/_  / / / __ `/ / _ \/ __/
+ / /_/ / /_/ / /  __/ /_
+/___/_/\__, /_/\___/\__/
+      /____/</pre>
+
+ziglet is [FIGlet](http://www.figlet.org/) written in Zig. It is one program with 13 fonts inside, and a Zig library with the same features.
+
+```bash
+ziglet "Hello Zig!"
+```
+
+<div className="art">
+
+```text
+ _   _      _ _         ______       _
+| | | | ___| | | ___   |__  (_) __ _| |
+| |_| |/ _ \ | |/ _ \    / /| |/ _` | |
+|  _  |  __/ | | (_) |  / /_| | (_| |_|
+|_| |_|\___|_|_|\___/  /____|_|\__, (_)
+                               |___/
+```
+
+</div>
+
+<Columns cols={2}>
+  <Card title="Install" icon="download" href="/install">
+    Build the program from source with Zig 0.16.
+  </Card>
+  <Card title="Usage" icon="terminal" href="/usage">
+    Choose the font, the width and the alignment.
+  </Card>
+  <Card title="Fonts" icon="type" href="/fonts">
+    See every built-in font, or load your own.
+  </Card>
+  <Card title="Zig library" icon="package" href="/library">
+    Render banners in your own program.
+  </Card>
+</Columns>
+
+## Pick a style
+
+<div className="art">
+
+<CodeGroup>
+```text slant
+    __  __     ____
+   / / / /__  / / /___
+  / /_/ / _ \/ / / __ \
+ / __  /  __/ / / /_/ /
+/_/ /_/\___/_/_/\____/
+```
+```text shadow
+ |   |      | |
+ |   |  _ \ | |  _ \
+ ___ |  __/ | | (   |
+_|  _|\___|_|_|\___/
+```
+```text block
+_|    _|            _|  _|
+_|    _|    _|_|    _|  _|    _|_|
+_|_|_|_|  _|_|_|_|  _|  _|  _|    _|
+_|    _|  _|        _|  _|  _|    _|
+_|    _|    _|_|_|  _|  _|    _|_|
+```
+```text script
+ ,          _   _
+/|   |     | | | |
+ |___|  _  | | | |  __
+ |   |\|/  |/  |/  /  \_
+ |   |/|__/|__/|__/\__/
+```
+```text banner
+#     #
+#     # ###### #      #       ####
+#     # #      #      #      #    #
+####### #####  #      #      #    #
+#     # #      #      #      #    #
+#     # #      #      #      #    #
+#     # ###### ###### ######  ####
+```
+</CodeGroup>
+
+</div>
+
+[All fonts](/fonts)

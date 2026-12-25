@@ -1,0 +1,44 @@
+/* Ligatures would join characters of the ASCII art, such as || and __. */
+pre,
+pre * {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Rows of ASCII art must be close together for the letters to join. */
+.art pre,
+.art pre * {
+  line-height: 1.2;
+}
+
+.art .code-line {
+  --row-pad: 0px;
+}
+
+/* The heading of the home page is for screen readers. Others see the banner. */
+.hero-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The banner on the home page, sized to fit its 26 columns on a phone. */
+.hero-banner {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: rgb(var(--primary));
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: clamp(0.7rem, 3.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: pre;
+}
+
+.dark .hero-banner {
+  color: rgb(var(--primary-light));
+}

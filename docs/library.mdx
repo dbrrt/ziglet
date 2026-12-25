@@ -1,0 +1,112 @@
+---
+title: Zig library
+description: Render banners in your own Zig program.
+icon: package
+---
+
+The library needs Zig 0.16. It writes to any `std.Io.Writer`.
+
+## Add it to a project
+
+<Steps>
+  <Step title="Fetch the package">
+    ```bash
+    zig fetch --save git+https://github.com/dbrrt/ziglet
+    ```
+  </Step>
+  <Step title="Import the module in build.zig">
+    ```zig build.zig
+    const ziglet = b.dependency("ziglet", .{ .target = target, .optimize = optimize });
+    exe.root_module.addImport("ziglet", ziglet.module("ziglet"));
+    ```
+  </Step>
+  <Step title="Render some text">
+    ```zig src/main.zig
+    const std = @import("std");
+    const ziglet = @import("ziglet");
+
+    pub fn main(init: std.process.Init) !void {
+        const gpa = init.gpa;
+
+        var font: ziglet.Font = try .parse(gpa, ziglet.builtinFont("slant").?);
+        defer font.deinit(gpa);
+
+        var buffer: [4096]u8 = undefined;
+        var stdout: std.Io.File.Writer = .initStreaming(.stdout(), init.io, &buffer);
+        try ziglet.render(gpa, &font, "Hello", .{ .width = 80 }, &stdout.interface);
+        try stdout.interface.flush();
+    }
+    ```
+  </Step>
+</Steps>
+
+## Render to memory
+
+```zig
+var out: std.Io.Writer.Allocating = .init(gpa);
+defer out.deinit();
+try ziglet.render(gpa, &font, "Hello", .{}, &out.writer);
+const banner = out.written();
+```
+
+## Fonts
+
+### `builtinFont`
+
+```zig
+pub fn builtinFont(name: []const u8) ?[]const u8
+```
+
+Returns the source of a [built-in font](/fonts), or null when there is none with that name. `builtin_fonts` is the list of them all, each with a `name` and a `source`.
+
+### `Font.parse`
+
+```zig
+pub fn parse(gpa: Allocator, source: []const u8) ParseError!Font
+```
+
+Parses the content of a `.flf` or `.tlf` file. The font keeps no reference to `source`, so you can free it. Call `font.deinit(gpa)` when you are done.
+
+| Error | Meaning |
+| --- | --- |
+| `BadSignature` | The file is not a FIGlet or TOIlet font |
+| `BadHeader` | A number in the first line is missing or wrong |
+| `TruncatedFont` | The file ends before all printable ASCII characters are defined |
+| `BadCodeTag` | The code of an extra character is not a number |
+| `OutOfMemory` | The allocator failed |
+
+A parsed font has the fields `height`, `hardblank`, `layout`, `right_to_left` and `glyphs`. `font.find(code_point)` returns one `Glyph`.
+
+## Render
+
+```zig
+pub fn render(
+    gpa: Allocator,
+    font: *const Font,
+    text: []const u8,
+    options: Options,
+    out: *Writer,
+) (Allocator.Error || Writer.Error)!void
+```
+
+`text` is UTF-8. A newline starts a new banner line. `render` does not flush the writer.
+
+### `Options`
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| `width: usize` | `80` | Lines stay shorter than this, unless a single letter is wider |
+| `justify: ?Justify` | `null` | `.left`, `.center` or `.right`. Null aligns to the side the font starts from |
+| `layout: ?Layout` | `null` | How close letters stand. Null uses the font's own setting |
+
+### `Layout`
+
+`.full_width`, `.kerning` and `.overlap` match the options `-W`, `-k` and `-o` in [Letter spacing](/layout). For your own rules, set the flags:
+
+```zig
+try ziglet.render(gpa, &font, "Hello", .{
+    .layout = .{ .smush = true, .equal = true, .underscore = true },
+}, writer);
+```
+
+The flags are `equal`, `underscore`, `hierarchy`, `opposite_pair`, `big_x`, `hardblank`, `kern` and `smush`. The rules only apply when `smush` is on.

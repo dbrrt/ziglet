@@ -1,0 +1,22 @@
+---
+title: Compared to FIGlet
+description: What ziglet does differently from the C program.
+icon: scale
+---
+
+| | ziglet | FIGlet in C |
+| --- | --- | --- |
+| Text and fonts | UTF-8, falling back to Latin-1 | Latin-1, unless a control file changes it |
+| Default width | The width of the terminal | 80 columns |
+| A letter wider than the output | Printed whole | Cut off |
+| Fonts | 13 inside the program, or a file | Files in a font folder |
+
+## Not supported
+
+- Control files (`.flc`)
+- Zipped fonts
+- Vertical smushing: banner lines never move into each other
+
+## License
+
+ziglet is under the [MIT license](https://github.com/dbrrt/ziglet/blob/main/LICENSE). The [fonts](/fonts#credits) keep their own terms.

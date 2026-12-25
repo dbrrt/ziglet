@@ -1,0 +1,93 @@
+---
+title: Usage
+description: The options of the ziglet command.
+icon: terminal
+---
+
+```bash
+ziglet [options] [text...]
+```
+
+Words are joined with a space, so quotes are only needed for characters that your shell treats specially. Options come before the text.
+
+## Options
+
+| Option | What it does |
+| --- | --- |
+| `-f`, `--font <name\|path>` | A [built-in font](/fonts), or a `.flf` or `.tlf` file. The default is `standard` |
+| `-w`, `--width <columns>` | Output width. The default is the width of the terminal, or 80 when the output is not a terminal |
+| `-l`, `-c`, `-r` | Align left, center or right |
+| `-W`, `-k`, `-S`, `-o` | How close letters stand. See [Letter spacing](/layout) |
+| `-L`, `--list` | List the built-in fonts |
+| `-h`, `--help` | Show the help |
+| `--` | Treat everything after this as text |
+
+When options of the same kind are repeated, the last one wins.
+
+## Read from a pipe
+
+Without text, ziglet reads standard input. Each line of the input starts a new banner line.
+
+```bash
+date +%H:%M | ziglet -f small
+```
+
+## Width and alignment
+
+Text that does not fit is wrapped at a space, or inside a word when there is no space to break at.
+
+```bash
+ziglet -w 40 "one two three"
+```
+
+<div className="art">
+
+```text
+                    _
+  ___  _ __   ___  | |___      _____
+ / _ \| '_ \ / _ \ | __\ \ /\ / / _ \
+| (_) | | | |  __/ | |_ \ V  V / (_) |
+ \___/|_| |_|\___|  \__| \_/\_/ \___/
+
+ _   _
+| |_| |__  _ __ ___  ___
+| __| '_ \| '__/ _ \/ _ \
+| |_| | | | | |  __/  __/
+ \__|_| |_|_|  \___|\___|
+```
+
+</div>
+
+`-c` and `-r` align within the output width:
+
+```bash
+ziglet -c -w 60 "centered"
+```
+
+<div className="art">
+
+```text
+                          _                    _
+            ___ ___ _ __ | |_ ___ _ __ ___  __| |
+           / __/ _ \ '_ \| __/ _ \ '__/ _ \/ _` |
+          | (_|  __/ | | | ||  __/ | |  __/ (_| |
+           \___\___|_| |_|\__\___|_|  \___|\__,_|
+```
+
+</div>
+
+A letter that is wider than the output is printed whole.
+
+## Text that starts with a dash
+
+```bash
+ziglet -- "-v"
+```
+
+## Errors
+
+ziglet prints a message to standard error and exits with status 1 when an option is wrong, or when a font cannot be read.
+
+```text
+ziglet: no built-in font or file named 'nope' (see --list)
+```

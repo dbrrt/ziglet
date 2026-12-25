@@ -1,0 +1,41 @@
+---
+title: Install
+description: Build ziglet from source.
+icon: download
+---
+
+ziglet needs [Zig 0.16](https://ziglang.org/download/) and has no other dependencies.
+
+<Steps>
+  <Step title="Get the source">
+    ```bash
+    git clone https://github.com/dbrrt/ziglet
+    cd ziglet
+    ```
+  </Step>
+  <Step title="Build and install">
+    ```bash
+    zig build -Doptimize=ReleaseSafe --prefix ~/.local
+    ```
+
+    This writes `~/.local/bin/ziglet`. Without `--prefix`, the program is `zig-out/bin/ziglet`.
+  </Step>
+  <Step title="Try it">
+    ```bash
+    ziglet "It works"
+    ```
+
+    If the shell does not find `ziglet`, add `~/.local/bin` to `PATH`.
+  </Step>
+</Steps>
+
+The fonts are inside the program, so you can copy that one file to another machine with the same system.
+
+## Work on ziglet
+
+```bash
+zig build run -- -f slant "Hello"   # build and run
+zig build test                      # run the tests
+```
+
+To use ziglet in a Zig project, see [Zig library](/library).

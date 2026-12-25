@@ -1,0 +1,88 @@
+---
+title: Letter spacing
+description: Full width, kerning, smushing and overlap.
+icon: move-horizontal
+---
+
+Every font says how close its letters should stand. These options replace that setting. The examples use the `standard` font.
+
+## Full width: `-W`
+
+Letters keep the width they were drawn with.
+
+<div className="art">
+
+```text
+  _   _          _   _
+ | | | |   ___  | | | |   ___
+ | |_| |  / _ \ | | | |  / _ \
+ |  _  | |  __/ | | | | | (_) |
+ |_| |_|  \___| |_| |_|  \___/
+```
+
+</div>
+
+## Kerning: `-k`
+
+Letters move together until they touch.
+
+<div className="art">
+
+```text
+ _   _        _  _
+| | | |  ___ | || |  ___
+| |_| | / _ \| || | / _ \
+|  _  ||  __/| || || (_) |
+|_| |_| \___||_||_| \___/
+```
+
+</div>
+
+## Smushing: `-S`
+
+Letters move one column further, and the characters that meet are merged by the font's rules. Fonts such as `standard` and `slant` do this without the option.
+
+<div className="art">
+
+```text
+ _   _      _ _
+| | | | ___| | | ___
+| |_| |/ _ \ | |/ _ \
+|  _  |  __/ | | (_) |
+|_| |_|\___|_|_|\___/
+```
+
+</div>
+
+## Overlap: `-o`
+
+Letters overlap by one column without rules: the later letter covers the earlier one. Compare the `e` with the one above.
+
+<div className="art">
+
+```text
+ _   _      _ _
+| | | | ___| | | ___
+| |_| |/ _ | | |/ _ \
+|  _  |  __| | | (_) |
+|_| |_|\___|_|_|\___/
+```
+
+</div>
+
+## Smushing rules
+
+A font turns on any of these rules. When it turns on none, `-S` does the same as `-o`.
+
+| Rule | What meets | Result |
+| --- | --- | --- |
+| Equal | Two of the same character | That character |
+| Underscore | `_` and one of `\| / \ [ ] { } ( ) < >` | The other character |
+| Hierarchy | Characters of two different classes, from low to high: `\|`, `/ \`, `[ ]`, `{ }`, `( )`, `< >` | The one of the higher class |
+| Opposite pair | `[ ]`, `{ }` or `( )`, in either order | `\|` |
+| Big X | `/ \` | `\|` |
+| Big X | `\ /` | `Y` |
+| Big X | `> <` | `X` |
+| Hardblank | Two hardblanks, the spaces inside a letter that must stay | A hardblank |
+
+If no rule fits, the letters only touch. A letter that is one column wide is never overlapped, because it would disappear.

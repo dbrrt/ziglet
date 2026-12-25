@@ -1,0 +1,31 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "ziglet",
+  "description": "Turn text into ASCII art, from the terminal or from Zig.",
+  "theme": "linden",
+  "version": 2,
+  "colors": {
+    "primary": "#B45309",
+    "light": "#F7A41D"
+  },
+  "icons": { "library": "lucide" },
+  "favicon": "/favicon.svg",
+  "seo": {
+    "metatags": { "canonical": "https://dbrrt.github.io/ziglet" }
+  },
+  "navbar": {
+    "links": [{ "type": "github", "href": "https://github.com/dbrrt/ziglet" }]
+  },
+  "footer": {
+    "socials": { "github": "https://github.com/dbrrt/ziglet" }
+  },
+  "navigation": {
+    "groups": [
+      { "group": "Getting started", "pages": ["index", "install"] },
+      { "group": "Command line", "pages": ["usage", "fonts", "layout"] },
+      { "group": "Zig", "pages": ["library"] },
+      { "group": "About", "pages": ["figlet"] }
+    ]
+  },
+  "contextual": { "options": ["copy", "view"] }
+}

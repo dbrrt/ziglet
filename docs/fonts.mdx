@@ -1,0 +1,245 @@
+---
+title: Fonts
+description: The 13 built-in fonts, and how to use your own.
+icon: type
+---
+
+Choose a font with `-f`. Upper and lower case do not matter in the names of built-in fonts.
+
+```bash
+ziglet -f slant "Hello"
+```
+
+## Built-in fonts
+
+### standard
+
+<div className="art">
+
+```text
+ _   _      _ _         ______
+| | | | ___| | | ___   |__  (_) __ _
+| |_| |/ _ \ | |/ _ \    / /| |/ _` |
+|  _  |  __/ | | (_) |  / /_| | (_| |
+|_| |_|\___|_|_|\___/  /____|_|\__, |
+                               |___/
+```
+
+</div>
+
+### banner
+
+<div className="art">
+
+```text
+#     #                                #######
+#     # ###### #      #       ####          #  #  ####
+#     # #      #      #      #    #        #   # #    #
+####### #####  #      #      #    #       #    # #
+#     # #      #      #      #    #      #     # #  ###
+#     # #      #      #      #    #     #      # #    #
+#     # ###### ###### ######  ####     ####### #  ####
+```
+
+</div>
+
+### big
+
+<div className="art">
+
+```text
+ _    _      _ _         _______
+| |  | |    | | |       |___  (_)
+| |__| | ___| | | ___      / / _  __ _
+|  __  |/ _ \ | |/ _ \    / / | |/ _` |
+| |  | |  __/ | | (_) |  / /__| | (_| |
+|_|  |_|\___|_|_|\___/  /_____|_|\__, |
+                                  __/ |
+                                 |___/
+```
+
+</div>
+
+### block
+
+<div className="art">
+
+```text
+_|    _|            _|  _|                _|_|_|_|_|  _|
+_|    _|    _|_|    _|  _|    _|_|              _|          _|_|_|
+_|_|_|_|  _|_|_|_|  _|  _|  _|    _|          _|      _|  _|    _|
+_|    _|  _|        _|  _|  _|    _|        _|        _|  _|    _|
+_|    _|    _|_|_|  _|  _|    _|_|        _|_|_|_|_|  _|    _|_|_|
+                                                                _|
+                                                            _|_|
+```
+
+</div>
+
+### bubble
+
+<div className="art">
+
+```text
+  _   _   _   _   _     _   _   _
+ / \ / \ / \ / \ / \   / \ / \ / \
+( H | e | l | l | o ) ( Z | i | g )
+ \_/ \_/ \_/ \_/ \_/   \_/ \_/ \_/
+```
+
+</div>
+
+### digital
+
+<div className="art">
+
+```text
++-+-+-+-+-+ +-+-+-+
+|H|e|l|l|o| |Z|i|g|
++-+-+-+-+-+ +-+-+-+
+```
+
+</div>
+
+### lean
+
+<div className="art">
+
+```text
+    _/    _/            _/  _/                _/_/_/_/_/  _/
+   _/    _/    _/_/    _/  _/    _/_/              _/          _/_/_/
+  _/_/_/_/  _/_/_/_/  _/  _/  _/    _/          _/      _/  _/    _/
+ _/    _/  _/        _/  _/  _/    _/        _/        _/  _/    _/
+_/    _/    _/_/_/  _/  _/    _/_/        _/_/_/_/_/  _/    _/_/_/
+                                                               _/
+                                                          _/_/
+```
+
+</div>
+
+### mini
+
+<div className="art">
+
+```text
+            __
+|_| _ || _   /o _
+| |(/_||(_) /_|(_|
+                _|
+```
+
+</div>
+
+### script
+
+<div className="art">
+
+```text
+ ,          _   _          __
+/|   |     | | | |        (_ \ o
+ |___|  _  | | | |  __       /     __,
+ |   |\|/  |/  |/  /  \_    /  |  /  |
+ |   |/|__/|__/|__/\__/    /__/|_/\_/|/
+                            /|      /|
+                            \|      \|
+```
+
+</div>
+
+### shadow
+
+<div className="art">
+
+```text
+ |   |      | |         __  /_)
+ |   |  _ \ | |  _ \       /  |  _` |
+ ___ |  __/ | | (   |     /   | (   |
+_|  _|\___|_|_|\___/    ____|_|\__, |
+                               |___/
+```
+
+</div>
+
+### slant
+
+<div className="art">
+
+```text
+    __  __     ____         _____   _
+   / / / /__  / / /___     /__  /  (_)___ _
+  / /_/ / _ \/ / / __ \      / /  / / __ `/
+ / __  /  __/ / / /_/ /     / /__/ / /_/ /
+/_/ /_/\___/_/_/\____/     /____/_/\__, /
+                                  /____/
+```
+
+</div>
+
+### small
+
+<div className="art">
+
+```text
+ _  _     _ _       _____
+| || |___| | |___  |_  (_)__ _
+| __ / -_) | / _ \  / /| / _` |
+|_||_\___|_|_\___/ /___|_\__, |
+                         |___/
+```
+
+</div>
+
+### smslant
+
+<div className="art">
+
+```text
+   __ __    ____       ____  _
+  / // /__ / / /__    /_  / (_)__ _
+ / _  / -_) / / _ \    / /_/ / _ `/
+/_//_/\__/_/_/\___/   /___/_/\_, /
+                            /___/
+```
+
+</div>
+
+## Your own fonts
+
+`-f` also takes the path of a FIGlet font (`.flf`) or a TOIlet font (`.tlf`):
+
+```bash
+ziglet -f ~/fonts/doom.flf "Hello"
+```
+
+<Check>
+  A built-in name comes before a file. For a file in the current folder that is called `slant`, write `./slant`.
+</Check>
+
+Zipped fonts are not supported. Unzip them first.
+
+## Characters
+
+Text and fonts are read as UTF-8. Bytes that are not valid UTF-8 are read as Latin-1, the encoding of most older fonts.
+
+```bash
+ziglet "Grüße"
+```
+
+<div className="art">
+
+```text
+  ____      _   _  ___
+ / ___|_ __(_) (_)/ _ \ ___
+| |  _| '__| | | | |/ // _ \
+| |_| | |  | |_| | |\ \  __/
+ \____|_|   \__,_| ||_/\___|
+                 |_|
+```
+
+</div>
+
+For a character that the font does not have, ziglet draws the font's "missing character". If the font has none, the character is skipped.
+
+## Credits
+
+The built-in fonts come from the FIGlet distribution. The header of each file in [`src/fonts`](https://github.com/dbrrt/ziglet/tree/main/src/fonts) names its authors and terms.
