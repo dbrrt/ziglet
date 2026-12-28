@@ -1,5 +1,5 @@
 {
-  "$schema": "https://mintlify.com/docs.json",
+  "$schema": "https://dbrrt.github.io/openmint/docs.json",
   "name": "ziglet",
   "description": "Turn text into ASCII art, from the terminal or from Zig.",
   "theme": "linden",
